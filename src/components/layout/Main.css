@@ -7,7 +7,9 @@ main {
   height: 100%;
 }
 .filter-and-sort {
+  display: flex;
+  padding: 1rem;
+  max-width: 999px;
   width: 100%;
-  background-color: lightgray;
   text-align: center;
 }

@@ -1,59 +1,44 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useAuth } from "../../hooks/useAuth";
-import { notesService } from "../../services/notesService";
-import type { Note } from "../../types/supabase.types";
+import {
+  useDeleteNote,
+  useUpdateNote,
+} from "../../hooks/useNoteMutations";
+import { useNotes } from "../../hooks/useNotes";
 import NotesGrid from "./NotesGrid";
-import "./NotesContainer.css";
 import Spinner from "./Spinner";
 
-export default function NotesContainer() {
-  const { user } = useAuth();
-  const queryClient = useQueryClient();
-  const notesQueryKey = ["notes", user?.id] as const;
+import "./NotesContainer.css";
 
+export default function NotesContainer() {
   const {
     data: notes = [],
     isPending,
     isError,
-  } = useQuery({
-    queryKey: notesQueryKey,
-    queryFn: notesService.fetchNotes,
-    enabled: Boolean(user),
-  });
-
-  const deleteNoteMutation = useMutation({
-    mutationFn: notesService.deleteNote,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: notesQueryKey }),
-  });
-
-  const updateNoteMutation = useMutation({
-    mutationFn: ({ id, updates }: { id: string; updates: Partial<Note> }) =>
-      notesService.updateNote(id, updates),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: notesQueryKey }),
-  });
-
-  const handleDeleteNote = (id: string): void => {
-    deleteNoteMutation.mutate(id);
-  };
-
-  const handleUpdateNote = (id: string, updates: Partial<Note>): void => {
-    updateNoteMutation.mutate({ id, updates });
-  };
+    refetch,
+  } = useNotes();
+  const { mutate: deleteNote } = useDeleteNote();
+  const { mutate: updateNote } = useUpdateNote();
 
   if (isPending) {
     return <Spinner message="Loading..." />;
   }
 
-  if (isError) {
-    return <div className="notes-loading">Unable to load notes.</div>;
+  if (isError && notes.length === 0) {
+    return (
+      <div className="notes-loading" role="alert">
+        <p>Unable to load notes.</p>
+        <button type="button" onClick={() => void refetch()}>
+          Retry
+        </button>
+      </div>
+    );
   }
 
   return (
     <section className="notes-container">
       <NotesGrid
         notes={notes}
-        onDeleteNote={handleDeleteNote}
-        onUpdateNote={handleUpdateNote}
+        onDeleteNote={deleteNote}
+        onUpdateNote={(id, updates) => updateNote({ id, updates })}
       />
     </section>
   );

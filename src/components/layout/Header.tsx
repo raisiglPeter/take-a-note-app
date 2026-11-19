@@ -29,9 +29,13 @@ export default function Header() {
       <div className="headerRight">
         <div className="account-section">
           {loading ? (
-            <Spinner width="30px" height="30px" />
+            <Spinner size="30px" />
           ) : (
-            <Button disabled={loading} onClick={handleSignOut}>
+            <Button
+              width="fit-content"
+              disabled={loading}
+              onClick={handleSignOut}
+            >
               Sign Out
             </Button>
           )}

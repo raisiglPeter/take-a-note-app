@@ -1,12 +1,78 @@
 .note-card {
-  border: 1px solid black;
-  background-color: white;
+  position: relative;
+  background-color: var(--bg-card);
+  border: 1px solid var(--box-shadow);
   border-radius: 0.5rem;
-  padding: 0.5rem;
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.1s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
+.note-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0px 3px 0px 0px var(--box-shadow);
+}
+
 .note-card-title {
-  padding: 0.5rem 0;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text-main);
+  padding: 16px 16px 0;
+}
+.note-card-open {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.note-card-open:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 .note-card-content {
-  padding-bottom: 1rem;
+  color: var(--text-secondary);
+  font-size: 15px;
+  padding: 12px 16px 12px 16px;
+}
+.note-card-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  padding: 16px;
+  transition: 0.5s ease-in-out;
+  opacity: 0;
+}
+
+.note-card:hover .note-card-footer,
+.note-card:focus-within .note-card-footer {
+  opacity: 1;
+}
+.note-card-footer-icon {
+  width: 34px;
+  height: 34px;
+  border: 1px transparent solid;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.note-card-footer-icon:hover {
+  border-radius: 0.25rem;
+  border: 1px black solid;
+}
+@media (hover: none) {
+  .note-card-footer {
+    opacity: 1;
+  }
 }
