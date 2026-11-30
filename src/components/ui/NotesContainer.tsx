@@ -1,20 +1,13 @@
-import {
-  useDeleteNote,
-  useUpdateNote,
-} from "../../hooks/useNoteMutations";
+import { useDeleteNote, useUpdateNote } from "../../hooks/useNoteMutations";
 import { useNotes } from "../../hooks/useNotes";
 import NotesGrid from "./NotesGrid";
 import Spinner from "./Spinner";
+import NotesSearch from "./NotesSearch";
 
 import "./NotesContainer.css";
 
 export default function NotesContainer() {
-  const {
-    data: notes = [],
-    isPending,
-    isError,
-    refetch,
-  } = useNotes();
+  const { data: notes = [], isPending, isError, refetch } = useNotes();
   const { mutate: deleteNote } = useDeleteNote();
   const { mutate: updateNote } = useUpdateNote();
 
@@ -35,6 +28,7 @@ export default function NotesContainer() {
 
   return (
     <section className="notes-container">
+      <NotesSearch />
       <NotesGrid
         notes={notes}
         onDeleteNote={deleteNote}
