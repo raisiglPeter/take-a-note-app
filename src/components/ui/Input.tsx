@@ -6,7 +6,7 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ error, className = "", ...props }, ref) => {
+  ({ error, placeholder, className = "", ...props }, ref) => {
     const errorId = useId();
     const errorClass = error ? "ui-input--error" : "";
 
@@ -21,6 +21,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           className={classes}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
+          placeholder={placeholder}
           {...props}
         />
         {error && (

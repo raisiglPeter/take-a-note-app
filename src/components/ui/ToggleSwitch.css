@@ -1,0 +1,59 @@
+.toggle-switch-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 0.5rem;
+}
+
+/* Track background */
+.toggle-track {
+  width: 44px;
+  height: 24px;
+  border-radius: 100px;
+  background-color: white;
+  border: 1px solid black;
+  position: relative;
+  cursor: pointer;
+  padding: 0;
+  outline: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* Track state when ON */
+.toggle-track-on {
+  background-color: #000;
+  border-color: #000;
+}
+
+/* Sliding circle thumb */
+.toggle-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: black;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.2s ease;
+}
+
+.toggle-thumbOn {
+  transform: translateX(20px);
+  background-color: white;
+}
+
+/* Grayscale focus indicator for accessibility */
+.toggle-track:focus-visible {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px #000;
+}
+
+.toggle-label {
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: #000;
+  user-select: none;
+}

@@ -1,0 +1,23 @@
+.notes-search-container {
+  width: 400px;
+  position: relative;
+}
+.search-cancel-button,
+.search-submit-button {
+  cursor: pointer;
+  position: absolute;
+  border: none;
+  background: none;
+  font-weight: 900;
+  font-size: 1rem;
+  width: 40px;
+  height: 40px;
+}
+.search-cancel-button {
+  right: 0.5rem;
+  top: 0.5rem;
+}
+.search-submit-button {
+  left: 0.5rem;
+  top: 0.5rem;
+}

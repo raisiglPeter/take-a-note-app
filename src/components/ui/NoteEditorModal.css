@@ -1,0 +1,32 @@
+.note-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+
+.note-editor-title,
+.note-editor-content {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+}
+
+.note-editor-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.note-editor-content {
+  resize: vertical;
+  min-height: 8rem;
+}
+
+.note-editor-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+}

@@ -1,13 +1,13 @@
 :root {
-  --bg-main: #f8f9fa;
+  --bg-main: black;
+  --box-shadow: black;
   --bg-card: #ffffff;
   --border-color: #e0e0e0;
-  --text-main: #202124;
+  --text-main: #3a3a3a;
   --text-secondary: #5f6368;
   --header-height: 64px;
   --sidebar-width: 240px;
 }
-
 [data-theme="dark"] {
   --bg-main: #202124;
   --bg-card: #303134;
@@ -50,11 +50,10 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #fff;
-  font-family: sans-serif;
+  font-family: "Roboto", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #fff;
+  background-color: var(--bg-card);
   background-image:
     repeating-linear-gradient(
       to right,
@@ -74,8 +73,8 @@ body {
       transparent 1px,
       transparent 1px
     ),
-    linear-gradient(to bottom, #eee 0.6px, transparent 0.6px),
-    linear-gradient(to right, #eee 0.6px, transparent 0.6px);
+    linear-gradient(to bottom, var(--border-color) 0.6px, transparent 0.6px),
+    linear-gradient(to right, var(--border-color) 0.6px, transparent 0.6px);
   background-size:
     100% 100%,
     100% 100%,
