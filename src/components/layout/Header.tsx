@@ -4,10 +4,16 @@ import { useAuth } from "../../hooks/useAuth";
 import { handleApiError } from "../../utils/handleApiError";
 import Button from "../ui/Button";
 import Spinner from "../ui/Spinner";
+import NotesSearch from "../ui/NotesSearch";
 
 import "./Header.css";
 
-export default function Header() {
+interface HeaderProps {
+  searchQuery: string;
+  onSearchChange: (query: string) => void;
+}
+
+export default function Header({ searchQuery, onSearchChange }: HeaderProps) {
   const { signOut } = useAuth();
   const [loading, setLoading] = useState(false);
 
@@ -25,7 +31,15 @@ export default function Header() {
 
   return (
     <header>
-      <div className="headerLeft">Menu</div>
+      <div className="headerLeft">
+        <h2>Take-a-Note</h2>
+      </div>
+      <div className="headerMiddle">
+        <NotesSearch
+          initialQuery={searchQuery}
+          onSearchSubmit={onSearchChange}
+        />
+      </div>
       <div className="headerRight">
         <div className="account-section">
           {loading ? (

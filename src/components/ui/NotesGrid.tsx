@@ -18,7 +18,7 @@ export default function NotesGrid({
   onUpdateNote,
 }: NotesGridProps) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const selectedNote = notes.find((n) => n.id === selectedId);
+  const selectedNote = notes.find((note) => note.id === selectedId);
 
   const handleSelect = (id: string) => {
     if (isTempNote(id)) return;
@@ -26,7 +26,7 @@ export default function NotesGrid({
   };
 
   if (notes.length === 0) {
-    return <div className="notes-empty">No notes yet.</div>;
+    return <div className="notes-empty">No notes to show.</div>;
   }
 
   return (
