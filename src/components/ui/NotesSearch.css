@@ -51,6 +51,11 @@
 }
 
 @media screen and (max-width: 600px) {
+  .notes-search-root {
+    flex: 1;
+    width: 100%;
+    justify-content: flex-end;
+  }
   /* Closed mobile state: only show search icon */
   .mobile-open-search-button {
     display: inline-flex;
