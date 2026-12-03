@@ -1,23 +1,78 @@
-.notes-search-container {
-  width: 400px;
-  position: relative;
+.notes-search-root {
+  display: flex;
+  align-items: center;
 }
-.search-cancel-button,
-.search-submit-button {
+
+.mobile-open-search-button {
+  display: none;
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-size: 1.25rem;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+}
+
+.notes-search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.notes-search-padding {
+  padding-left: 2.5rem;
+  padding-right: 2.5rem;
+}
+
+.search-left-button,
+.search-clear-button {
   cursor: pointer;
   position: absolute;
   border: none;
   background: none;
-  font-weight: 900;
-  font-size: 1rem;
-  width: 40px;
-  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  width: 36px;
+  height: 36px;
+  top: 50%;
+  transform: translateY(-50%);
 }
-.search-cancel-button {
-  right: 0.5rem;
-  top: 0.5rem;
+
+.search-left-button {
+  left: 0.25rem;
 }
-.search-submit-button {
-  left: 0.5rem;
-  top: 0.5rem;
+
+.search-clear-button {
+  right: 0.25rem;
+}
+
+@media screen and (max-width: 600px) {
+  /* Closed mobile state: only show search icon */
+  .mobile-open-search-button {
+    display: inline-flex;
+  }
+
+  .notes-search-container:not(.mobile-open) {
+    display: none;
+  }
+
+  /* Mobile Search as overlay at the top */
+  .notes-search-container.mobile-open {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    z-index: 20;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  .notes-search-container.mobile-open .notes-search-padding {
+    width: 100%;
+    border-radius: 8px;
+  }
 }
