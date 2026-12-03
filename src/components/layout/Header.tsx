@@ -32,7 +32,7 @@ export default function Header({ searchQuery, onSearchChange }: HeaderProps) {
   return (
     <header>
       <div className="headerLeft">
-        <h2>Take-a-Note</h2>
+        <h3>Take-a-Note</h3>
       </div>
       <div className="headerMiddle">
         <NotesSearch
@@ -41,19 +41,17 @@ export default function Header({ searchQuery, onSearchChange }: HeaderProps) {
         />
       </div>
       <div className="headerRight">
-        <div className="account-section">
-          {loading ? (
-            <Spinner size="30px" />
-          ) : (
-            <Button
-              width="fit-content"
-              disabled={loading}
-              onClick={handleSignOut}
-            >
-              Sign Out
-            </Button>
-          )}
-        </div>
+        {loading ? (
+          <Spinner size="30px" />
+        ) : (
+          <Button
+            width="fit-content"
+            disabled={loading}
+            onClick={handleSignOut}
+          >
+            Sign Out
+          </Button>
+        )}
       </div>
     </header>
   );
