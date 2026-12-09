@@ -17,10 +17,7 @@ interface MainProps {
   onDeleteNote: (id: string) => void;
   onUpdateNote: (payload: { id: string; updates: NoteUpdate }) => void;
   isCreatingNote: boolean;
-  onCreateNote: (
-    note: CreateNoteInput,
-    onSuccess: () => void,
-  ) => void;
+  onCreateNote: (note: CreateNoteInput, onSuccess: () => void) => void;
 }
 
 export default function Main({
@@ -37,8 +34,9 @@ export default function Main({
     <main>
       <div className="filter-and-sort">
         <ToggleSwitch
-          notesVisible={displayNotes}
-          onToggle={() => setDisplayNotes(!displayNotes)}
+          options={["Notes", "Progress"]}
+          checked={!displayNotes}
+          onToggle={() => setDisplayNotes((prev) => !prev)}
         />
       </div>
       {displayNotes ? (

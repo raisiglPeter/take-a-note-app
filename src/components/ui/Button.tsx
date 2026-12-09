@@ -1,9 +1,11 @@
 import type { ButtonHTMLAttributes } from "react";
 import "./Button.css";
+import Spinner from "./Spinner";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary" | "danger";
+  variant?: "primary" | "secondary" | "danger" | "naked";
   width?: "full" | "fit-content";
+  loading?: boolean;
 }
 
 export default function Button({
@@ -11,6 +13,8 @@ export default function Button({
   width = "full",
   className = "",
   children,
+  loading = false,
+  disabled,
   ...props
 }: ButtonProps) {
   const classes = [
@@ -23,8 +27,9 @@ export default function Button({
     .join(" ");
 
   return (
-    <button className={classes} {...props}>
+    <button className={classes} {...props} disabled={disabled || loading}>
       {children}
+      {loading && <Spinner size="16px" />}
     </button>
   );
 }

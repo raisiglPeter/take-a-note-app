@@ -2,11 +2,13 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 import { useAuth } from "../../hooks/useAuth";
 import { handleApiError } from "../../utils/handleApiError";
-import Button from "../ui/Button";
-import Spinner from "../ui/Spinner";
 import NotesSearch from "../ui/NotesSearch";
+import PopoverMenu from "../ui/PopoverMenu";
+import Spinner from "../ui/Spinner";
+import Button from "../ui/Button";
 
 import "./Header.css";
+import ToggleSwitch from "../ui/ToggleSwitch";
 
 interface HeaderProps {
   searchQuery: string;
@@ -14,7 +16,7 @@ interface HeaderProps {
 }
 
 export default function Header({ searchQuery, onSearchChange }: HeaderProps) {
-  const { signOut } = useAuth();
+  const { user, signOut } = useAuth();
   const [loading, setLoading] = useState(false);
 
   const handleSignOut = async () => {
@@ -28,6 +30,8 @@ export default function Header({ searchQuery, onSearchChange }: HeaderProps) {
       setLoading(false);
     }
   };
+
+  const userInitial = user?.email?.charAt(0).toUpperCase() ?? "U";
 
   return (
     <header>
@@ -44,13 +48,58 @@ export default function Header({ searchQuery, onSearchChange }: HeaderProps) {
         {loading ? (
           <Spinner size="30px" />
         ) : (
-          <Button
-            width="fit-content"
-            disabled={loading}
-            onClick={handleSignOut}
+          <PopoverMenu
+            align="right"
+            trigger={<div className="avatarTrigger">{userInitial}</div>}
           >
-            Sign Out
-          </Button>
+            {user?.email && (
+              <>
+                <div className="popover-header">
+                  Signed in as <br />
+                  <strong>{user.email}</strong>
+                </div>
+                <div className="popover-divider" />
+              </>
+            )}
+
+            {/* FIXME: implement toggleswitch */}
+            {/* <div
+              className="popover-item popover-item--between"
+              onClick={(e) => {
+                e.stopPropagation();
+                onToggleTheme();
+              }}
+            >
+              <span>Dark Mode</span>
+              <ToggleSwitch
+                checked={isDarkMode}
+                onToggle={onToggleTheme}
+                ariaLabel="Toggle dark mode"
+              />
+            </div> */}
+
+            <Button variant="naked" onClick={() => console.log("Change Theme")}>
+              Theme Toggle
+            </Button>
+            <Button
+              variant="naked"
+              onClick={() => console.log("Open Settings")}
+            >
+              Settings
+            </Button>
+
+            <div className="popover-divider" />
+
+            <Button
+              loading={loading}
+              onClick={(e) => {
+                e.stopPropagation();
+                handleSignOut();
+              }}
+            >
+              Sign Out
+            </Button>
+          </PopoverMenu>
         )}
       </div>
     </header>
