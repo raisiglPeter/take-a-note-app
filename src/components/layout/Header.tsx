@@ -8,14 +8,23 @@ import Spinner from "../ui/Spinner";
 import Button from "../ui/Button";
 
 import "./Header.css";
-import ToggleSwitch from "../ui/ToggleSwitch";
+import { HiOutlineMenu } from "react-icons/hi";
+
+// import ToggleSwitch from "../ui/ToggleSwitch";
 
 interface HeaderProps {
   searchQuery: string;
+  isDrawerOpen: boolean;
+  onToggleDrawer: () => void;
   onSearchChange: (query: string) => void;
 }
 
-export default function Header({ searchQuery, onSearchChange }: HeaderProps) {
+export default function Header({
+  searchQuery,
+  onSearchChange,
+  isDrawerOpen,
+  onToggleDrawer,
+}: HeaderProps) {
   const { user, signOut } = useAuth();
   const [loading, setLoading] = useState(false);
 
@@ -36,6 +45,15 @@ export default function Header({ searchQuery, onSearchChange }: HeaderProps) {
   return (
     <header>
       <div className="headerLeft">
+        <button
+          type="button"
+          className="hamburger-btn"
+          onClick={onToggleDrawer}
+          aria-label="Main menu"
+          aria-expanded={isDrawerOpen}
+        >
+          <HiOutlineMenu />
+        </button>
         <h3>Take-a-Note</h3>
       </div>
       <div className="headerMiddle">

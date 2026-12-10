@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
   useCreateNote,
@@ -12,6 +12,7 @@ import Header from "./Header";
 import Main from "./Main";
 
 import "./AppLayout.css";
+import SideDrawer from "../ui/SideDrawer";
 
 export default function AppLayout() {
   const { data: notes = [], isPending, isError } = useNotes();
@@ -20,6 +21,7 @@ export default function AppLayout() {
   const { mutate: updateNote } = useUpdateNote();
   const [searchParams, setSearchParams] = useSearchParams();
   const searchQuery = searchParams.get("q") ?? "";
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
   const handleSearchChange = (query: string) => {
     const nextParams = new URLSearchParams(searchParams);
@@ -49,7 +51,35 @@ export default function AppLayout() {
 
   return (
     <div className="appLayout">
-      <Header searchQuery={searchQuery} onSearchChange={handleSearchChange} />
+      <Header
+        searchQuery={searchQuery}
+        onSearchChange={handleSearchChange}
+        isDrawerOpen={isDrawerOpen}
+        onToggleDrawer={() => setIsDrawerOpen((prev) => !prev)}
+      />
+      <SideDrawer isOpen={isDrawerOpen} onClose={() => setIsDrawerOpen(false)}>
+        <button
+          type="button"
+          className="drawer-item drawer-item--active"
+          onClick={() => setIsDrawerOpen(false)}
+        >
+          Notes
+        </button>
+        <button
+          type="button"
+          className="drawer-item"
+          onClick={() => setIsDrawerOpen(false)}
+        >
+          Archive
+        </button>
+        <button
+          type="button"
+          className="drawer-item"
+          onClick={() => setIsDrawerOpen(false)}
+        >
+          Trash
+        </button>
+      </SideDrawer>
       <Main
         notes={filteredNotes}
         isPending={isPending}
@@ -57,9 +87,7 @@ export default function AppLayout() {
         onDeleteNote={deleteNote}
         onUpdateNote={({ id, updates }) => updateNote({ id, updates })}
         isCreatingNote={isCreatingNote}
-        onCreateNote={(note, onSuccess) =>
-          createNote(note, { onSuccess })
-        }
+        onCreateNote={(note, onSuccess) => createNote(note, { onSuccess })}
       />
     </div>
   );
