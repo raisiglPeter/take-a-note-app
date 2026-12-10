@@ -7,7 +7,7 @@ type SpinnerProps = {
 };
 
 export default function Spinner({
-  size = "1.5rem",
+  size = "1rem",
   message = "",
   className = "",
 }: SpinnerProps) {

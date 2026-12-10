@@ -51,3 +51,25 @@
   background-color: #d74242;
   color: white;
 }
+
+.ui-button--naked {
+  height: auto;
+  border: none;
+  background-color: transparent;
+  color: inherit;
+  padding: 0.625rem 0.75rem;
+  font-weight: 500;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.ui-button--naked:hover:not(:disabled) {
+  transform: none;
+  box-shadow: none;
+  background-color: var(--color-hover, #f3f4f6);
+}
+
+.ui-button--naked:active:not(:disabled) {
+  transform: none;
+  box-shadow: none;
+}
