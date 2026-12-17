@@ -19,6 +19,8 @@
   position: relative;
   display: flex;
   align-items: center;
+  border-radius: 0.5rem;
+  background-color: var(--bg-surface);
 }
 
 .notes-search-padding {
@@ -40,6 +42,7 @@
   height: 36px;
   top: 50%;
   transform: translateY(-50%);
+  color: var(--text-main);
 }
 
 .search-left-button {
@@ -56,7 +59,7 @@
     width: 100%;
     justify-content: flex-end;
   }
-  /* Closed mobile state: only show search icon */
+  /* only show search icon */
   .mobile-open-search-button {
     display: inline-flex;
   }
@@ -65,15 +68,13 @@
     display: none;
   }
 
-  /* Mobile Search as overlay at the top */
   .notes-search-container.mobile-open {
     position: absolute;
     left: 8px;
     right: 8px;
     z-index: 20;
-    background-color: white;
+    background-color: var(--bg-surface);
     border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   }
 
   .notes-search-container.mobile-open .notes-search-padding {

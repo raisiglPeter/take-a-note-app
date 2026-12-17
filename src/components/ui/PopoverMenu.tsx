@@ -1,5 +1,6 @@
+import { type ReactNode, useEffect, useRef, useState } from "react";
+
 import "./PopoverMenu.css";
-import { type ReactNode, useRef, useEffect, useState } from "react";
 
 interface PopoverMenuProps {
   trigger: ReactNode;

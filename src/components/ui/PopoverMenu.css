@@ -11,21 +11,24 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgb(130, 130, 130);
+  border: 1px solid var(--bg-backdrop);
   border-radius: 100%;
   width: 50px;
   height: 50px;
+  background-color: var(--bg-surface);
+  color: var(--text-main);
 }
+
 .popover-trigger:hover {
-  background-color: var(--color-hover, #f3f4f6);
+  background-color: var(--bg-hover);
 }
 
 .popover-card {
   position: absolute;
   top: calc(100% + 8px);
   min-width: 220px;
-  background-color: var(--color-surface, #ffffff);
-  border: 1px solid var(--color-border, #e5e7eb);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--bg-backdrop);
   border-radius: 12px;
   box-shadow:
     0 10px 25px -5px rgba(0, 0, 0, 0.12),
@@ -55,28 +58,31 @@
   background: none;
   border-radius: 8px;
   font-size: 0.9rem;
-  color: var(--color-text, #1f2937);
+  color: var(--text-main);
   text-align: left;
   cursor: pointer;
   transition: background-color 0.15s ease;
 }
 
 .popover-item:hover {
-  background-color: var(--color-hover, #f3f4f6);
+  background-color: var(--color-hover);
 }
 
-.popover-divider {
-  height: 1px;
-  background-color: var(--color-border, #e5e7eb);
-  margin: 4px 0;
+.popover-item--between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .popover-header {
   padding: 8px 12px;
   font-size: 0.8rem;
-  color: var(--color-text-muted, #6b7280);
+  color: var(--text-secondary);
 }
 
-.popover-item--between {
-  justify-content: space-between;
+.popover-divider {
+  height: 1px;
+  margin: 4px 0;
+  background-color: var(--bg-backdrop);
 }

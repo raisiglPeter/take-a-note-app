@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
   useCreateNote,
@@ -22,6 +22,15 @@ export default function AppLayout() {
   const [searchParams, setSearchParams] = useSearchParams();
   const searchQuery = searchParams.get("q") ?? "";
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+
+  const [isDarkMode, setIsDarkMode] = useState(false);
+  useEffect(() => {
+    if (isDarkMode) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+  }, [isDarkMode]);
 
   const handleSearchChange = (query: string) => {
     const nextParams = new URLSearchParams(searchParams);
@@ -49,6 +58,10 @@ export default function AppLayout() {
     );
   }, [notes, searchQuery]);
 
+  function changeTheme() {
+    setIsDarkMode((prev) => !prev);
+  }
+
   return (
     <div className="appLayout">
       <Header
@@ -56,6 +69,8 @@ export default function AppLayout() {
         onSearchChange={handleSearchChange}
         isDrawerOpen={isDrawerOpen}
         onToggleDrawer={() => setIsDrawerOpen((prev) => !prev)}
+        isDarkMode={isDarkMode}
+        onToggleTheme={changeTheme}
       />
       <SideDrawer isOpen={isDrawerOpen} onClose={() => setIsDrawerOpen(false)}>
         <button

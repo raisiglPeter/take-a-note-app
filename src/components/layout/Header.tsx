@@ -10,13 +10,15 @@ import Button from "../ui/Button";
 import "./Header.css";
 import { HiOutlineMenu } from "react-icons/hi";
 
-// import ToggleSwitch from "../ui/ToggleSwitch";
+import ToggleSwitch from "../ui/ToggleSwitch";
 
 interface HeaderProps {
   searchQuery: string;
   isDrawerOpen: boolean;
   onToggleDrawer: () => void;
   onSearchChange: (query: string) => void;
+  isDarkMode: boolean;
+  onToggleTheme: () => void;
 }
 
 export default function Header({
@@ -24,6 +26,8 @@ export default function Header({
   onSearchChange,
   isDrawerOpen,
   onToggleDrawer,
+  isDarkMode = false,
+  onToggleTheme,
 }: HeaderProps) {
   const { user, signOut } = useAuth();
   const [loading, setLoading] = useState(false);
@@ -44,7 +48,7 @@ export default function Header({
 
   return (
     <header>
-      <div className="headerLeft">
+      <div className="header-left">
         <button
           type="button"
           className="hamburger-btn"
@@ -56,13 +60,13 @@ export default function Header({
         </button>
         <h3>Take-a-Note</h3>
       </div>
-      <div className="headerMiddle">
+      <div className="header-middle">
         <NotesSearch
           initialQuery={searchQuery}
           onSearchSubmit={onSearchChange}
         />
       </div>
-      <div className="headerRight">
+      <div className="header-right">
         {loading ? (
           <Spinner size="30px" />
         ) : (
@@ -80,33 +84,22 @@ export default function Header({
               </>
             )}
 
-            {/* FIXME: implement toggleswitch */}
-            {/* <div
-              className="popover-item popover-item--between"
-              onClick={(e) => {
-                e.stopPropagation();
-                onToggleTheme();
-              }}
-            >
-              <span>Dark Mode</span>
+            {/* TODO: FIXME: we need to make the toggleswitch fit the rest of the popover-items including the styling for hover / disabled. Also maybe switch the place of the switch and the text */}
+
+            <div className="popover-item" onClick={(e) => e.stopPropagation()}>
               <ToggleSwitch
+                options={["Light Mode", "Dark Mode"]}
                 checked={isDarkMode}
                 onToggle={onToggleTheme}
-                ariaLabel="Toggle dark mode"
               />
-            </div> */}
+            </div>
 
-            <Button variant="naked" onClick={() => console.log("Change Theme")}>
-              Theme Toggle
-            </Button>
             <Button
               variant="naked"
               onClick={() => console.log("Open Settings")}
             >
               Settings
             </Button>
-
-            <div className="popover-divider" />
 
             <Button
               loading={loading}

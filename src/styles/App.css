@@ -1,19 +1,43 @@
 :root {
-  --bg-main: black;
-  --box-shadow: black;
-  --bg-card: #ffffff;
-  --border-color: #e0e0e0;
-  --text-main: #3a3a3a;
-  --text-secondary: #5f6368;
   --header-height: 64px;
   --sidebar-width: 240px;
+
+  --bg-page: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-hover: #f0f0f0;
+
+  --bg-backdrop: rgba(134, 134, 134, 0.5);
+
+  --border-color: #000000;
+  --shadow-color: #000000;
+  --grid-line: #e0e0e0;
+  --grid-line-alt: #ededed;
+
+  --bg-card: white;
+  --border-color: #e0e0e0;
+
+  --text-main: #111111;
+  --text-secondary: #525252;
+  --icon-color: #000000;
+
+  --color-danger: #d74242;
 }
+
 [data-theme="dark"] {
-  --bg-main: #202124;
-  --bg-card: #303134;
-  --border-color: #5f6368;
-  --text-main: #e8eaed;
-  --text-secondary: #9aa0a6;
+  --bg-page: #0a0a0a;
+  --bg-surface: #141414;
+  --bg-hover: #242424;
+
+  --bg-backdrop: rgba(59, 59, 59, 0.5);
+
+  --border-color: #e5e5e5;
+  --shadow-color: #ffffff;
+  --grid-line: #222222;
+  --grid-line-alt: #1a1a1a;
+
+  --text-main: #f5f5f5;
+  --text-secondary: #a3a3a3;
+  --icon-color: #f5f5f5;
 }
 
 * {
@@ -27,9 +51,6 @@ body,
 #root {
   width: 100%;
   height: 100%;
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
 }
 
 #root {
@@ -39,12 +60,12 @@ body,
   flex-direction: column;
 }
 
-@media screen and (min-width: 1024px) {
+/* @media screen and (min-width: 1024px) {
   #root {
     justify-content: center;
     align-items: center;
   }
-}
+} */
 
 body {
   display: flex;
@@ -53,14 +74,15 @@ body {
   font-family: "Roboto", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: var(--bg-card);
+  color: var(--text-main);
+  background-color: var(--bg-page);
   background-image:
     repeating-linear-gradient(
       to right,
       transparent 0,
       transparent 1.2px,
-      #fff 1.2px,
-      #fff 1px,
+      var(--bg-page) 1.2px,
+      var(--bg-page) 1px,
       transparent 5px,
       transparent 1.67px
     ),
@@ -68,13 +90,13 @@ body {
       to bottom,
       transparent 0,
       transparent 1.2px,
-      #ededed 1.2px,
-      #ededed 1px,
+      var(--grid-line-alt) 1.2px,
+      var(--grid-line-alt) 1px,
       transparent 1px,
       transparent 1px
     ),
-    linear-gradient(to bottom, var(--border-color) 0.6px, transparent 0.6px),
-    linear-gradient(to right, var(--border-color) 0.6px, transparent 0.6px);
+    linear-gradient(to bottom, var(--grid-line) 0.6px, transparent 0.6px),
+    linear-gradient(to right, var(--grid-line) 0.6px, transparent 0.6px);
   background-size:
     100% 100%,
     100% 100%,
@@ -85,4 +107,7 @@ body {
     0 0,
     0 -0.2px,
     -0.2px 0;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }

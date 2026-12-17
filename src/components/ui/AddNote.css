@@ -13,7 +13,7 @@
   border: 0;
   border-radius: inherit;
   background: transparent;
-  color: var(--text-secondary);
+  color: var(--text-main);
   font-size: 1.1rem;
   text-align: left;
   cursor: text;
@@ -62,7 +62,7 @@
 
 .add-note-content::placeholder,
 .add-note .add-note-title::placeholder {
-  color: var(--text-secondary);
+  color: var(--text-main);
   opacity: 1;
 }
 
